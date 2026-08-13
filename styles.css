@@ -1295,17 +1295,33 @@ th.col-highlight {
 .mobile-bottom-cta {
   display: none;
   position: fixed;
-  bottom: 0;
-  left: 0;
-  width: 100%;
+  bottom: 16px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 995;
+}
+
+.mobile-cta-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 12px 28px;
   background-color: var(--primary-blue);
   color: var(--white);
-  text-align: center;
-  padding: 16px;
+  font-family: var(--font-heading);
   font-weight: 700;
-  font-size: 1.125rem;
-  z-index: 995;
-  box-shadow: 0 -4px 20px rgba(0,0,0,0.15);
+  font-size: 0.875rem;
+  border-radius: var(--border-radius-pill);
+  box-shadow: 0 4px 20px rgba(26, 107, 255, 0.4);
+  text-decoration: none;
+  transition: all var(--transition-normal);
+  white-space: nowrap;
+}
+
+.mobile-cta-pill:hover {
+  background-color: var(--blue-light);
+  transform: translateY(-2px);
+  box-shadow: 0 6px 24px rgba(26, 107, 255, 0.5);
 }
 
 /* ═══ 22. RESPONSIVE BREAKPOINTS ═══ */
@@ -1443,15 +1459,11 @@ th.col-highlight {
   }
   
   .fab-whatsapp {
-    bottom: 80px; /* Above the mobile CTA */
+    bottom: 24px;
+    right: 24px;
     width: 50px;
     height: 50px;
     font-size: 24px;
-  }
-  
-  /* Add padding to body to prevent footer overlapping with fixed CTA */
-  body {
-    padding-bottom: 60px;
   }
 }
 
@@ -1631,15 +1643,6 @@ th.col-highlight {
   text-align: center;
 }
 
-/* Mobile CTA link fill */
-.mobile-bottom-cta .btn {
-  display: block;
-  width: 100%;
-  border-radius: 0;
-  padding: 16px;
-  font-size: 1.125rem;
-}
-
 /* Focus visible accessibility */
 a:focus-visible, button:focus-visible {
   outline: 2px solid var(--primary-blue);
@@ -1670,7 +1673,7 @@ body.menu-open {
 
 /* ═══ 24. NAV LOGO IMAGE ═══ */
 .nav-logo-img {
-  height: 40px;
+  height: 36px;
   width: auto;
   display: block;
   border-radius: 6px;
@@ -1679,6 +1682,19 @@ body.menu-open {
 .nav-logo {
   display: flex;
   align-items: center;
+  gap: 10px;
+}
+
+.nav-logo-text {
+  font-family: var(--font-heading);
+  font-weight: 800;
+  font-size: 1.25rem;
+  color: var(--white);
+  letter-spacing: -0.5px;
+}
+
+.nav-logo-text span {
+  color: var(--primary-blue);
 }
 
 /* ═══ 25. PROOF GALLERY (Real Client Screenshots) ═══ */
